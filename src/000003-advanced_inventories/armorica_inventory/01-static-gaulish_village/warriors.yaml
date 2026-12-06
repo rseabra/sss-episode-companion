@@ -1,0 +1,14 @@
+---
+all:
+  children:
+    gaulish_village:
+      children:
+        warriors:
+          hosts:
+            asterix:
+              role: scout
+            obelix:
+              role: menhir_delivery
+              magic_potion_eligible: false  # Fell in the cauldron as a baby
+              super_strength_status: true
+              combat_ready: true

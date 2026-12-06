@@ -1,0 +1,49 @@
+---
+- name: Prepare the Gaulish Magic Potion Distribution
+  hosts: potion_drinkers
+  gather_facts: false
+
+  tasks:
+    - name: Administer ladle of Getafix's magic potion
+      ansible.builtin.debug:
+        msg: >-
+          {{ inventory_hostname }} ({{ role }}) drinks the magic potion!
+          Superhuman strength active.
+      when: not (gagged | default(false))
+
+    - name: Prevent bard from singing during battle prep
+      ansible.builtin.debug:
+        msg: >-
+          {{ inventory_hostname }} is tied to a tree with a gag.
+          Village morale remains intact!
+      when: gagged | default(false)
+
+- name: Verify Obelix's Dietary Restrictions
+  hosts: obelix
+  gather_facts: false
+  tasks:
+    - name: Deny potion request
+      ansible.builtin.debug:
+        msg: >-
+          NO potion for {{ inventory_hostname }}! You fell into the cauldron
+          when you were a baby.
+
+- name: Mobilize High-Alert Roman Forces (Dynamic + Generated)
+  hosts: high_alert_romans
+  gather_facts: false
+  tasks:
+    - name: Form the Tortoise (Testudo) formation
+      ansible.builtin.debug:
+        msg: >-
+          [{{ group_names | reject('in', ['all', 'high_alert_romans']) | first | upper }}]
+          {{ inventory_hostname }} locks shields! Alert level: {{ alert_level }}.
+
+- name: Full Armorica Battle Readiness Roll Call
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Report final combat status
+      ansible.builtin.debug:
+        msg: >-
+          {{ inventory_hostname }} | Faction: {{ faction | default('gaul') }} |
+          Combat Ready: {{ combat_ready }}

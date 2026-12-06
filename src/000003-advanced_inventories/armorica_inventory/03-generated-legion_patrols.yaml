@@ -1,0 +1,22 @@
+---
+plugin: ansible.builtin.generator
+layers:
+  camp:
+    - totorum
+    - aquarium
+    - laudanum
+    - compendium
+  squad:
+    - alpha
+    - beta
+hosts:
+  name: "patrol-{{ camp }}-{{ squad }}"
+  parents:
+    - name: "active_patrols"
+    - name: "{{ camp }}_patrols"
+      parents:
+        - name: "{{ camp }}"
+      vars:
+        faction: "rome_{{ camp }}"
+        alert_level: high
+        inventory_source: generator

@@ -1,0 +1,7 @@
+all:
+  children:
+    gaulish_village:
+      vars:
+        inventory_source: static
+        universe: Asterix
+        magic_potion_eligible: true

@@ -1,0 +1,10 @@
+---
+all:
+  children:
+    gaulish_village:
+      children:
+        villagers:
+          hosts:
+            cacofonix:
+              role: bard
+              gagged: "{{ true if singing_heard|default(true)|bool else false }}"

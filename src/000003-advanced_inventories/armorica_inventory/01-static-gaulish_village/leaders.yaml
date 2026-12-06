@@ -1,0 +1,11 @@
+---
+all:
+  children:
+    gaulish_village:
+      children:
+        leaders:
+          hosts:
+            vitalstatistix:
+              role: chief
+            getafix:
+              role: druid

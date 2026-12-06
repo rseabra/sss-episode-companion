@@ -1,0 +1,17 @@
+---
+plugin: ansible.builtin.constructed
+strict: false
+compose:
+  combat_ready: >
+    (magic_potion_eligible | default(false) and not gagged | default(false))
+    or (faction | default('') == 'rome' and alert_level | default('') == 'high')
+    or inventory_hostname == 'obelix'
+groups:
+  potion_drinkers: magic_potion_eligible|default(false)|bool
+  high_alert_romans: faction | default('') == 'rome' and alert_level | default('') == 'high'
+keyed_groups:
+  # Automatically creates groups prefixed with role_ and
+  # the value of the found roles,
+  # like 'role_chief', 'role_druid', 'role_scout'
+  - key: role
+    prefix: role
